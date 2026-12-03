@@ -57,6 +57,12 @@ All three agree to within 10⁻⁹ ([`tests/`](tests/test_ecgdetect.py)). Times 
 
 `ncc_matrix` and `ncc_fft` take an array-module argument, so the same code runs on an NVIDIA GPU through CuPy (`xp=cupy`). [`notebooks/gpu_benchmark_colab.ipynb`](notebooks/gpu_benchmark_colab.ipynb) checks that the GPU and CPU results match and times both on signals up to 50 hours long. It runs on a free Colab GPU. **GPU results will be added here once the benchmark has been run.**
 
+## The original assignment
+
+The BMEG 257 version used a 34-second, 1 kHz recording with heavy noise and an instructor-provided template covering a whole heartbeat (0.72 s). It also used a fixed threshold on the raw dot product. My loop and matrix versions gave identical results and found 50 beats. That recording has no expert annotations, so its accuracy couldn't be measured. That is why this rebuild uses an annotated public database instead.
+
+Running this repository's detector on the course recording showed a real trade-off. A short QRS-only template works well on clean signals, but on very noisy ones it produces false detections. A full-beat template integrates more of the signal and holds up better. Choosing the template length based on noise level is a next step.
+
 ## Limitations
 
 - One record, from one patient with mostly normal beats. Record 100 is one of the easier MIT-BIH recordings. Testing on all 48 records, including ones with frequent abnormal beats, is the next step.
